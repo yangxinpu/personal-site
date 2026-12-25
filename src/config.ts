@@ -26,7 +26,7 @@ export const siteConfig = {
   available: true,
   availability: '开放有趣的项目合作',
   hero: {
-    title: ['让想法落地，', '让体验出彩。'],
+    title: ['Humans Steer,', 'Agents Execute'],
     description: '你好，我是林序。用清晰的设计与扎实的代码，\n把复杂的想法，变成简单、好用的数字产品。',
     image: artwork(
       'A premium editorial photograph for a creative software engineer portfolio website, monumental fluid teal green chrome ribbon sculpture twisting into a continuous knot, polished reflective metal, deep emerald green background, soft volumetric studio lighting, dramatic highlights, sophisticated contemporary 3D art direction, tactile materials, clean composition, high detail, cinematic widescreen, no text, no logos, no watermark',
@@ -70,6 +70,32 @@ export const siteConfig = {
     },
   ],
   technologies: ['Go', 'Node.js', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
+  /** 客户评价为模拟内容，与作品集中的模拟项目对应。 */
+  testimonials: {
+    title: 'Trusted by our clients',
+    items: [
+      {
+        client: '青禾',
+        quote: '从产品原型到最终上线，每一个细节都经过了认真打磨。复杂的财务流程被梳理得清晰易懂，界面与后端服务配合得非常顺畅。整个合作过程中，沟通直接、反馈及时，最终交付的体验超出了我们的预期。',
+      },
+      {
+        client: '栖居',
+        quote: '我们希望网站能够传递建筑与空间的气质，而不只是展示项目。最终的作品把影像、留白与动效结合得恰到好处，在不同设备上都保持了舒服的阅读节奏，也让工作室有了更清晰的数字形象。',
+      },
+      {
+        client: '流光',
+        quote: '他能够快速理解业务，把分散的数据和复杂的需求整理成简单、可靠的产品。数据平台的响应速度、交互细节和可维护性都得到了明显提升。更难得的是，每一个工程选择都会回到真实的使用场景。',
+      },
+      {
+        client: '拾光',
+        quote: '整个开发过程中，他始终认真对待我们的想法，并主动提出更清晰的实现方案。从早期原型到上线后的调整，设计与技术没有脱节。细腻的交互、稳定的服务和及时的响应，让这次合作非常安心。',
+      },
+      {
+        client: '共创团队',
+        quote: '这次合作让我们看到了设计思考与工程能力结合的价值。他不仅能把想法实现出来，也会持续追问体验是否足够简单、实现是否足够可靠。最终交付的是一个真正好用、能够继续成长的产品。',
+      },
+    ],
+  },
   projects: [
     {
       title: '青禾',
