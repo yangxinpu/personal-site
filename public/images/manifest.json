@@ -1,0 +1,42 @@
+[
+  {
+    "file": "hero.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=A+premium+editorial+photograph+for+a+creative+software+engineer+portfolio+website%2C+monumental+fluid+teal+green+chrome+ribbon+sculpture+twisting+into+a+continuous+knot%2C+polished+reflective+metal%2C+deep+emerald+green+background%2C+soft+volumetric+studio+lighting%2C+dramatic+highlights%2C+sophisticated+contemporary+3D+art+direction%2C+tactile+materials%2C+clean+composition%2C+high+detail%2C+cinematic+widescreen%2C+no+text%2C+no+logos%2C+no+watermark&image_size=landscape_16_9",
+    "prompt": "A premium editorial photograph for a creative software engineer portfolio website, monumental fluid teal green chrome ribbon sculpture twisting into a continuous knot, polished reflective metal, deep emerald green background, soft volumetric studio lighting, dramatic highlights, sophisticated contemporary 3D art direction, tactile materials, clean composition, high detail, cinematic widescreen, no text, no logos, no watermark"
+  },
+  {
+    "file": "project-qinghe.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=Premium+product+design+case+study+cover%2C+two+modern+smartphones+and+one+small+matte+jade+green+bank+card+arranged+diagonally+on+a+pale+mint+green+architectural+pedestal%2C+phones+display+a+beautifully+designed+minimalist+teal+mobile+finance+application+with+abstract+charts+and+clean+white+user+interface%2C+sculptural+composition%2C+realistic+soft+studio+lighting%2C+subtle+shadows%2C+sophisticated+fintech+branding%2C+editorial+3D+product+photography%2C+portrait+composition%2C+no+readable+text%2C+no+logos%2C+no+watermark&image_size=portrait_4_3",
+    "prompt": "Premium product design case study cover, two modern smartphones and one small matte jade green bank card arranged diagonally on a pale mint green architectural pedestal, phones display a beautifully designed minimalist teal mobile finance application with abstract charts and clean white user interface, sculptural composition, realistic soft studio lighting, subtle shadows, sophisticated fintech branding, editorial 3D product photography, portrait composition, no readable text, no logos, no watermark"
+  },
+  {
+    "file": "project-qiju.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=High+end+architecture+portfolio+photograph%2C+a+modern+minimalist+house+built+of+pale+limestone+and+glass+standing+beside+a+still+turquoise+reflecting+pool%2C+one+sculptural+olive+tree%2C+soft+blue+green+sky%2C+warm+sunlight+on+facade%2C+architectural+digest+quality%2C+serene+sophisticated+residential+architecture%2C+realistic+photography%2C+carefully+framed+portrait+composition%2C+no+people%2C+no+text%2C+no+watermark&image_size=portrait_4_3",
+    "prompt": "High end architecture portfolio photograph, a modern minimalist house built of pale limestone and glass standing beside a still turquoise reflecting pool, one sculptural olive tree, soft blue green sky, warm sunlight on facade, architectural digest quality, serene sophisticated residential architecture, realistic photography, carefully framed portrait composition, no people, no text, no watermark"
+  },
+  {
+    "file": "project-liuguang.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=Premium+digital+analytics+product+presentation%2C+a+sleek+silver+laptop+floating+above+a+deep+violet+lavender+reflective+plinth%2C+screen+shows+an+elegant+dark+navy+analytics+dashboard+with+luminous+turquoise+line+charts%2C+clean+modular+panels+and+subtle+purple+graphs%2C+rich+lavender+studio+backdrop%2C+soft+directional+lighting%2C+beautiful+realistic+material+details%2C+creative+technology+editorial+photography%2C+portrait+composition%2C+no+readable+text%2C+no+logos%2C+no+watermark&image_size=portrait_4_3",
+    "prompt": "Premium digital analytics product presentation, a sleek silver laptop floating above a deep violet lavender reflective plinth, screen shows an elegant dark navy analytics dashboard with luminous turquoise line charts, clean modular panels and subtle purple graphs, rich lavender studio backdrop, soft directional lighting, beautiful realistic material details, creative technology editorial photography, portrait composition, no readable text, no logos, no watermark"
+  },
+  {
+    "file": "project-shiguang.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=Premium+minimalist+productivity+application+branding+still+life%2C+a+large+translucent+frosted+glass+rounded+square+with+an+emerald+green+sculptural+asterisk+inside%2C+beside+a+pale+mint+notebook+and+small+white+smooth+pebble%2C+light+sage+green+studio+backdrop%2C+tactile+clean+materials%2C+soft+shadows%2C+modern+elegant+product+design%2C+high+detail+photorealistic+3D+editorial+render%2C+portrait+composition%2C+no+text%2C+no+logos%2C+no+watermark&image_size=portrait_4_3",
+    "prompt": "Premium minimalist productivity application branding still life, a large translucent frosted glass rounded square with an emerald green sculptural asterisk inside, beside a pale mint notebook and small white smooth pebble, light sage green studio backdrop, tactile clean materials, soft shadows, modern elegant product design, high detail photorealistic 3D editorial render, portrait composition, no text, no logos, no watermark"
+  },
+  {
+    "file": "note-interaction.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=Artistic+macro+photograph+of+a+single+flowing+mint+green+silk+ribbon+suspended+in+a+pale+sage+studio%2C+graceful+fluid+curve%2C+light+passing+through+translucent+fabric%2C+minimal+refined+editorial+art+direction%2C+soft+natural+shadow%2C+sophisticated+contemporary+design+magazine+cover%2C+no+text%2C+no+watermark&image_size=landscape_4_3",
+    "prompt": "Artistic macro photograph of a single flowing mint green silk ribbon suspended in a pale sage studio, graceful fluid curve, light passing through translucent fabric, minimal refined editorial art direction, soft natural shadow, sophisticated contemporary design magazine cover, no text, no watermark"
+  },
+  {
+    "file": "note-engineering.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=Minimal+conceptual+architectural+sculpture%2C+pale+ivory+interlocking+rectangular+blocks+creating+one+precise+staircase+and+a+circular+opening%2C+one+teal+green+sphere+resting+in+the+opening%2C+clean+pale+gray+green+studio%2C+realistic+clay+and+stone+texture%2C+elegant+soft+lighting%2C+high+end+design+editorial+photography%2C+no+text%2C+no+watermark&image_size=landscape_4_3",
+    "prompt": "Minimal conceptual architectural sculpture, pale ivory interlocking rectangular blocks creating one precise staircase and a circular opening, one teal green sphere resting in the opening, clean pale gray green studio, realistic clay and stone texture, elegant soft lighting, high end design editorial photography, no text, no watermark"
+  },
+  {
+    "file": "note-inspiration.jpg",
+    "source": "https://copilot-cn.bytedance.net/api/ide/v1/text_to_image?prompt=Quiet+editorial+architectural+photograph+of+a+turquoise+swimming+pool+seen+through+a+smooth+curved+white+concrete+arch%2C+Mediterranean+minimalist+courtyard%2C+sunlight+and+beautiful+crisp+shadows%2C+small+patch+of+blue+sky%2C+serene+intentional+framing%2C+soft+teal+and+warm+white+palette%2C+high+end+travel+magazine+photography%2C+no+people%2C+no+text%2C+no+watermark&image_size=landscape_4_3",
+    "prompt": "Quiet editorial architectural photograph of a turquoise swimming pool seen through a smooth curved white concrete arch, Mediterranean minimalist courtyard, sunlight and beautiful crisp shadows, small patch of blue sky, serene intentional framing, soft teal and warm white palette, high end travel magazine photography, no people, no text, no watermark"
+  }
+]
