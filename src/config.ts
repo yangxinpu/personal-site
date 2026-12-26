@@ -11,6 +11,18 @@ import dockerLogo from './assets/tech-stack/docker.svg'
 import nginxLogo from './assets/tech-stack/nginx.svg'
 import gitLogo from './assets/tech-stack/git.svg'
 import githubActionsLogo from './assets/tech-stack/githubactions.svg'
+import typescriptLogo from './assets/tech-stack/typescript.svg'
+import pythonLogo from './assets/tech-stack/python.svg'
+import nodejsLogo from './assets/tech-stack/nodejs.svg'
+import tailwindcssLogo from './assets/tech-stack/tailwindcss.svg'
+import sassLogo from './assets/tech-stack/sass.svg'
+import viteLogo from './assets/tech-stack/vite.svg'
+import linuxLogo from './assets/tech-stack/linux.svg'
+import postgresqlLogo from './assets/tech-stack/postgresql.svg'
+import kubernetesLogo from './assets/tech-stack/kubernetes.svg'
+import prometheusLogo from './assets/tech-stack/prometheus.svg'
+import grafanaLogo from './assets/tech-stack/grafana.svg'
+import jestLogo from './assets/tech-stack/jest.svg'
 import bgStripes from './assets/bg-stripes.webp'
 import bgArcs from './assets/bg-arcs.webp'
 import bgRounded from './assets/bg-rounded.webp'
@@ -68,16 +80,28 @@ export const siteConfig = {
   technologies: [
     { name: 'Go', logo: goLogo, color: '#00ADD8' },
     { name: 'Gin', logo: ginLogo, color: '#008ECF' },
+    { name: 'TypeScript', logo: typescriptLogo, color: '#3178C6' },
     { name: 'JavaScript', logo: javascriptLogo, color: '#F7DF1E' },
+    { name: 'Python', logo: pythonLogo, color: '#3776AB' },
     { name: 'React', logo: reactLogo, color: '#61DAFB' },
     { name: 'Vue', logo: vueLogo, color: '#4FC08D' },
+    { name: 'Node.js', logo: nodejsLogo, color: '#5FA04E' },
+    { name: 'Tailwind CSS', logo: tailwindcssLogo, color: '#06B6D4' },
+    { name: 'Sass', logo: sassLogo, color: '#CC6699' },
+    { name: 'Vite', logo: viteLogo, color: '#646CFF' },
+    { name: 'Linux', logo: linuxLogo, color: '#FCC624' },
     { name: 'MySQL', logo: mysqlLogo, color: '#4479A1' },
+    { name: 'PostgreSQL', logo: postgresqlLogo, color: '#4169E1' },
     { name: 'Redis', logo: redisLogo, color: '#FF4438' },
     { name: 'MongoDB', logo: mongodbLogo, color: '#47A248' },
     { name: 'Docker', logo: dockerLogo, color: '#2496ED' },
+    { name: 'Kubernetes', logo: kubernetesLogo, color: '#326CE5' },
     { name: 'Nginx', logo: nginxLogo, color: '#009639' },
     { name: 'Git', logo: gitLogo, color: '#F05032' },
     { name: 'CI/CD', logo: githubActionsLogo, color: '#2088FF' },
+    { name: 'Prometheus', logo: prometheusLogo, color: '#E6522C' },
+    { name: 'Grafana', logo: grafanaLogo, color: '#F46800' },
+    { name: 'Jest', logo: jestLogo, color: '#C21325' },
   ],
   /** 个人感想与名言。 */
   testimonials: {

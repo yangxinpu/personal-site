@@ -294,54 +294,6 @@ function Home() {
           })
         })
 
-        // 技术栈从网格外侧向中心汇聚入场。
-        const converge = (axis: 'x' | 'y') => (_index: number, target: Element) => {
-          const grid = target.closest('.technology-grid')!.getBoundingClientRect()
-          const box = target.getBoundingClientRect()
-          const offset = axis === 'x'
-            ? box.left + box.width / 2 - (grid.left + grid.width / 2)
-            : box.top + box.height / 2 - (grid.top + grid.height / 2)
-          return offset * 0.55
-        }
-        const techItems = gsap.utils.toArray<HTMLElement>('.technology-item')
-        const techImages = techItems
-          .map((item) => item.querySelector('img'))
-          .filter((image): image is HTMLImageElement => image !== null)
-        gsap.set(techItems, { opacity: 0 })
-        const imagesReady = Promise.all(techImages.map((image) => {
-          if (image.complete && image.naturalWidth > 0) return Promise.resolve()
-          return new Promise<void>((resolve) => {
-            image.addEventListener('load', () => resolve(), { once: true })
-            image.addEventListener('error', () => resolve(), { once: true })
-          })
-        }))
-        void imagesReady.then(() => {
-          if (!active) return
-          motionContext.add(() => {
-            gsap.fromTo(techItems, {
-              x: converge('x'),
-              y: converge('y'),
-              scale: 0.6,
-              opacity: 0,
-            }, {
-              x: 0,
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              duration: 1.05,
-              stagger: { each: 0.05, from: 'edges' },
-              ease: 'power3.out',
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: '.technology-grid',
-                start: 'top 66.67%',
-                once: true,
-              },
-              clearProps: 'transform,opacity',
-            })
-          })
-        })
-
         // 整体向上入场，不逐字错开。
         gsap.from('[data-reveal-whole]', {
           y: 56,
@@ -690,15 +642,31 @@ function Home() {
               ))}
             </div>
           </div>
-          <div className="technology-section pt-30 text-center [&_>_p]:text-[22px] [&_>_p]:mb-11.5 [&_>_p]:text-(--muted) [@media_(max-width:_760px)]:pt-16.25 [@media_(max-width:_760px)]:[&_>_p]:text-[16px] [@media_(max-width:_760px)]:[&_>_p]:mb-8.25">
+          <div className="technology-section pt-30 text-center [&_>_p]:text-[32px] [&_>_p]:font-bold [&_>_p]:mb-11.5 [&_>_p]:text-(--muted) [@media_(max-width:_760px)]:pt-16.25 [@media_(max-width:_760px)]:[&_>_p]:text-[20px] [@media_(max-width:_760px)]:[&_>_p]:mb-8.25">
             <p>知识体系 | Tech Stack</p>
-            <div className="technology-grid grid grid-cols-[repeat(6,1fr)] gap-x-7.5 gap-y-8 items-center [&_span]:font-['Arial','Noto_Sans_SC',sans-serif] [&_span]:text-[clamp(20px,2vw,28px)] [&_span]:font-[650] [&_span]:tracking-[-0.5px] [@media_(max-width:_1100px)]:gap-x-4.5 [@media_(max-width:_1100px)]:gap-y-8 [@media_(max-width:_760px)]:grid-cols-[repeat(3,1fr)] [@media_(max-width:_760px)]:gap-x-2.5 [@media_(max-width:_760px)]:gap-y-6 [@media_(max-width:_760px)]:[&_span]:text-[16px]">
-              {siteConfig.technologies.map((technology) => (
-                <span className="technology-item relative inline-flex items-center justify-center gap-2.5 whitespace-nowrap odd:-mt-2 odd:-left-3 even:mt-6 even:left-3 [@media_(max-width:_760px)]:gap-1.5 [@media_(max-width:_760px)]:odd:-mt-1 [@media_(max-width:_760px)]:odd:-left-1 [@media_(max-width:_760px)]:even:mt-3 [@media_(max-width:_760px)]:even:left-1" key={technology.name} style={{ color: technology.color }}>
-                  {technology.name}
-                  <img className="h-[1.3em] w-[1.3em] object-contain shrink-0" src={technology.logo} alt="" aria-hidden="true" fetchPriority="high" />
-                </span>
-              ))}
+            <div className="technology-grid relative left-1/2 w-screen -translate-x-1/2 flex flex-col gap-0 overflow-hidden">
+              {[0, 1, 2].map((row) => {
+                const perRow = Math.ceil(siteConfig.technologies.length / 3)
+                const rowItems = siteConfig.technologies.slice(row * perRow, row * perRow + perRow)
+                return (
+                  <div className={`technology-row flex w-max ${row % 2 === 0 ? '[animation:tech-marquee-left_80s_linear_infinite]' : '[animation:tech-marquee-right_88s_linear_infinite]'}`} key={row}>
+                    {[0, 1].map((copy) => (
+                      <div className="flex shrink-0 gap-0 pr-0" key={copy} aria-hidden={copy === 1 || undefined}>
+                        {[0, 1, 2].map((group) => (
+                          <div className="flex shrink-0" key={group} aria-hidden={group > 0 || undefined}>
+                            {rowItems.map((technology) => (
+                              <span className="inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-7 py-3.5 font-['Arial','Noto_Sans_SC',sans-serif] text-[clamp(20px,2vw,28px)] font-[650] tracking-[-0.5px] text-white [@media_(max-width:_760px)]:gap-1.5 [@media_(max-width:_760px)]:px-4 [@media_(max-width:_760px)]:py-2.5 [@media_(max-width:_760px)]:text-[16px]" key={technology.name} style={{ background: technology.color }}>
+                                <img className="h-[1.2em] w-[1.2em] object-contain shrink-0 brightness-0 invert" src={technology.logo} alt="" aria-hidden="true" fetchPriority="high" />
+                                {technology.name}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )
+              })}
             </div>
           </div>
         </section>
