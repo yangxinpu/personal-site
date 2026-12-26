@@ -23,7 +23,8 @@
     --paper: #fbfdfc;
     --ink: #000;
     --muted: #6c716f;
-    --teal: #00846d;
+    --teal: #36E1BA;
+    --blue: #1b76e0;
     --dark: #000;
     --mint: #b5ecda;
     --line: #dce7e1;
@@ -42,7 +43,12 @@
     @apply [outline:2px_solid_var(--teal)] outline-offset-[6px];
   }
   ::selection { @apply [background:var(--mint)] text-(--dark); }
-  html { @apply scroll-pt-8; }
+  html {
+    @apply scroll-pt-8;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar { display: none; }
 
   @media (prefers-reduced-motion: reduce) {
     html { @apply scroll-auto; }
