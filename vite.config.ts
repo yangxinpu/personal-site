@@ -9,4 +9,7 @@ export default defineConfig({
     port: 2000,
     open: true,
   },
+  build: {
+    outDir: 'docs',
+  },
 })
