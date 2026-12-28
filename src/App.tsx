@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import { RouterProvider } from 'react-router'
 import { router } from './router'
 import { siteConfig } from './config'
-import logoUrl from './assets/logo.png'
-import catUrl from './assets/cat.webp'
+import logoUrl from './assets/images/logo.png'
+import catUrl from './assets/images/cat.webp'
 
 function preloadImages(urls: string[]) {
   return Promise.all(

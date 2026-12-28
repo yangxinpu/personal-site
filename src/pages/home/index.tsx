@@ -8,11 +8,11 @@ import Lenis from 'lenis'
 import { siteConfig, type PortfolioItem } from '../../config'
 // import AeroShards from '../../components/aero-shards'
 import ParticleWave from '../../components/particle-wave'
-import logoUrl from '../../assets/logo.png'
-import catUrl from '../../assets/cat.webp'
-import bgChevron from '../../assets/bg-chevron.jpg'
+import logoUrl from '../../assets/images/logo.png'
+import catUrl from '../../assets/images/cat.webp'
+import bgChevron from '../../assets/images/bg-chevron.jpg'
 import heroVideo from '../../assets/videos/hero.mp4'
-import placeholderTeal from '../../assets/placeholder-teal.webp'
+import placeholderTeal from '../../assets/images/placeholder-teal.webp'
 import 'lenis/dist/lenis.css'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP)
@@ -294,18 +294,36 @@ function Home() {
           })
         })
 
-        // 整体向上入场，不逐字错开。
-        gsap.from('[data-reveal-whole]', {
-          y: 56,
-          opacity: 0,
-          duration: 1.05,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '[data-reveal-whole]',
-            start: 'top 88%',
-            once: true,
-          },
-          clearProps: 'transform,opacity',
+        // 整体向上入场，不逐字错开；每个元素独立触发。
+        gsap.utils.toArray<HTMLElement>('[data-reveal-whole]').forEach((heading) => {
+          gsap.from(heading, {
+            y: 56,
+            opacity: 0,
+            duration: 1.05,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 88%',
+              once: true,
+            },
+            clearProps: 'transform,opacity',
+          })
+        })
+
+        // 技术栈逐项垂直上移入场，滚动到视口内才触发。
+        gsap.utils.toArray<HTMLElement>('[data-tech-item]').forEach((item) => {
+          gsap.from(item, {
+            y: 32,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 92%',
+              once: true,
+            },
+          })
         })
 
         // 长文本按实际换行入场；短标签保留原表现，字体和宽度变化时重新分行。
@@ -315,7 +333,6 @@ function Home() {
           '.technology-section > p',
           '.works-heading > p',
           '.project-caption p',
-          '.notes-heading > p',
           '.note-card > h3',
           '.note-card > p',
           '.contact-section > p',
@@ -334,13 +351,11 @@ function Home() {
                 onSplit(split) {
                   return gsap.from(split.lines, {
                     yPercent: 125,
-                    scale: 0.98,
                     opacity: 0,
-                    transformOrigin: '0% 100%',
                     duration: 1.1,
                     stagger: 0.11,
                     ease: 'power3.out',
-                    clearProps: 'transform,opacity,transformOrigin',
+                    clearProps: 'transform,opacity',
                     scrollTrigger: {
                       trigger: text,
                       start: 'top 90%',
@@ -642,31 +657,15 @@ function Home() {
               ))}
             </div>
           </div>
-          <div className="technology-section pt-30 text-center [&_>_p]:text-[32px] [&_>_p]:font-bold [&_>_p]:mb-11.5 [&_>_p]:text-(--muted) [@media_(max-width:_760px)]:pt-16.25 [@media_(max-width:_760px)]:[&_>_p]:text-[20px] [@media_(max-width:_760px)]:[&_>_p]:mb-8.25">
+          <div className="technology-section pt-30 text-center [&_>_p]:text-[32px] [&_>_p]:font-bold [&_>_p]:mb-16 [&_>_p]:text-(--muted) [@media_(max-width:_760px)]:pt-16.25 [@media_(max-width:_760px)]:[&_>_p]:text-[20px] [@media_(max-width:_760px)]:[&_>_p]:mb-10">
             <p>知识体系 | Tech Stack</p>
-            <div className="technology-grid relative left-1/2 w-screen -translate-x-1/2 flex flex-col gap-0 overflow-hidden">
-              {[0, 1, 2].map((row) => {
-                const perRow = Math.ceil(siteConfig.technologies.length / 3)
-                const rowItems = siteConfig.technologies.slice(row * perRow, row * perRow + perRow)
-                return (
-                  <div className={`technology-row flex w-max ${row % 2 === 0 ? '[animation:tech-marquee-left_80s_linear_infinite]' : '[animation:tech-marquee-right_88s_linear_infinite]'}`} key={row}>
-                    {[0, 1].map((copy) => (
-                      <div className="flex shrink-0 gap-0 pr-0" key={copy} aria-hidden={copy === 1 || undefined}>
-                        {[0, 1, 2].map((group) => (
-                          <div className="flex shrink-0" key={group} aria-hidden={group > 0 || undefined}>
-                            {rowItems.map((technology) => (
-                              <span className="inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-7 py-3.5 font-['Arial','Noto_Sans_SC',sans-serif] text-[clamp(20px,2vw,28px)] font-[650] tracking-[-0.5px] text-white [@media_(max-width:_760px)]:gap-1.5 [@media_(max-width:_760px)]:px-4 [@media_(max-width:_760px)]:py-2.5 [@media_(max-width:_760px)]:text-[16px]" key={technology.name} style={{ background: technology.color }}>
-                                <img className="h-[1.2em] w-[1.2em] object-contain shrink-0 brightness-0 invert" src={technology.logo} alt="" aria-hidden="true" fetchPriority="high" />
-                                {technology.name}
-                              </span>
-                            ))}
-                          </div>
-                        ))}
-                      </div>
-                    ))}
-                  </div>
-                )
-              })}
+            <div className="technology-grid grid grid-cols-4 gap-x-8 gap-y-16 w-[min(1130px,100%)] mx-auto [@media_(max-width:_760px)]:grid-cols-2 [@media_(max-width:_760px)]:gap-x-4 [@media_(max-width:_760px)]:gap-y-10">
+              {siteConfig.technologies.map((technology) => (
+                <div className="technology-item flex items-center justify-center gap-4 [@media_(max-width:_760px)]:gap-2.5" key={technology.name} data-tech-item>
+                  <img className="h-11 w-11 shrink-0 object-contain [@media_(max-width:_760px)]:h-7 [@media_(max-width:_760px)]:w-7" src={technology.logo} alt="" aria-hidden="true" fetchPriority="high" />
+                  <span className="text-[24px] font-semibold leading-none tracking-[-0.3px] [@media_(max-width:_760px)]:text-[17px]" style={{ color: technology.color }}>{technology.name}</span>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -728,9 +727,8 @@ function Home() {
 
         <section id="notes" className="[background:var(--dark)] text-(--paper) rounded-[60px_60px_0_0] py-[95px_104px] [@media_(max-width:_760px)]:py-16.25 [@media_(max-width:_760px)]:rounded-[35px_35px_0_0]">
           <div className="w-[min(1370px,calc(100%-120px))] mx-auto [@media_(max-width:_1100px)]:w-[calc(100%-80px)] [@media_(max-width:_760px)]:w-[calc(100%-44px)]">
-            <div className="notes-heading flex items-end justify-between gap-7.5 mb-13.25 [&_p]:text-[15px] [&_p]:leading-[1.85] [&_p]:text-[#e8fff1a8] [@media_(max-width:_760px)]:flex-col [@media_(max-width:_760px)]:items-start [@media_(max-width:_760px)]:gap-5 [@media_(max-width:_760px)]:mb-7.5 [@media_(max-width:_760px)]:[&_p]:text-[13px]">
-              <h2 className="text-[clamp(40px,4.2vw,66px)] font-medium tracking-[-2.3px] leading-[1.3] [@media_(max-width:_760px)]:text-[36px] [@media_(max-width:_760px)]:tracking-[-1px]" data-reveal>想法与日常</h2>
-              <p>一些关于开发、设计，<br />以及生活的记录。</p>
+            <div className="notes-heading flex items-end justify-between gap-7.5 mb-13.25 [@media_(max-width:_760px)]:flex-col [@media_(max-width:_760px)]:items-start [@media_(max-width:_760px)]:gap-5 [@media_(max-width:_760px)]:mb-7.5">
+              <h2 className="text-[clamp(40px,4.2vw,66px)] font-medium tracking-[-2.3px] leading-[1.3] [@media_(max-width:_760px)]:text-[36px] [@media_(max-width:_760px)]:tracking-[-1px]" data-reveal-whole>想法与日常</h2>
             </div>
             <div className="grid grid-cols-[repeat(3,1fr)] gap-9 [@media_(max-width:_1100px)]:gap-6 [@media_(max-width:_760px)]:grid-cols-[1fr] [@media_(max-width:_760px)]:gap-9.5">
               {siteConfig.articles.map((article) => (
