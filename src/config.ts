@@ -1,28 +1,28 @@
 /** 展示内容均为模拟数据；替换这里即可更新个人信息与作品。 */
 import goLogo from './assets/images/tech-stack/go.svg'
 import ginLogo from './assets/images/tech-stack/gin.svg'
-import javascriptLogo from './assets/images/tech-stack/javascript.svg'
-import reactLogo from './assets/images/tech-stack/react.svg'
-import vueLogo from './assets/images/tech-stack/vue.svg'
+import grpcLogo from './assets/images/tech-stack/grpc.svg'
+import gormLogo from './assets/images/tech-stack/gorm.svg'
+import kafkaLogo from './assets/images/tech-stack/kafka.svg'
+import nodejsLogo from './assets/images/tech-stack/nodejs.svg'
 import mysqlLogo from './assets/images/tech-stack/mysql.svg'
+import postgresqlLogo from './assets/images/tech-stack/postgresql.svg'
 import redisLogo from './assets/images/tech-stack/redis.svg'
 import mongodbLogo from './assets/images/tech-stack/mongodb.svg'
-import dockerLogo from './assets/images/tech-stack/docker.svg'
-import nginxLogo from './assets/images/tech-stack/nginx.svg'
-import gitLogo from './assets/images/tech-stack/git.svg'
-import githubActionsLogo from './assets/images/tech-stack/githubactions.svg'
+import htmlLogo from './assets/images/tech-stack/html.svg'
+import cssLogo from './assets/images/tech-stack/css.svg'
+import javascriptLogo from './assets/images/tech-stack/javascript.svg'
 import typescriptLogo from './assets/images/tech-stack/typescript.svg'
-import pythonLogo from './assets/images/tech-stack/python.svg'
-import nodejsLogo from './assets/images/tech-stack/nodejs.svg'
-import tailwindcssLogo from './assets/images/tech-stack/tailwindcss.svg'
-import sassLogo from './assets/images/tech-stack/sass.svg'
+import reactLogo from './assets/images/tech-stack/react.svg'
+import vueLogo from './assets/images/tech-stack/vue.svg'
 import viteLogo from './assets/images/tech-stack/vite.svg'
 import linuxLogo from './assets/images/tech-stack/linux.svg'
-import postgresqlLogo from './assets/images/tech-stack/postgresql.svg'
+import dockerLogo from './assets/images/tech-stack/docker.svg'
 import kubernetesLogo from './assets/images/tech-stack/kubernetes.svg'
+import nginxLogo from './assets/images/tech-stack/nginx.svg'
 import prometheusLogo from './assets/images/tech-stack/prometheus.svg'
-import grafanaLogo from './assets/images/tech-stack/grafana.svg'
-import jestLogo from './assets/images/tech-stack/jest.svg'
+import githubActionsLogo from './assets/images/tech-stack/githubactions.svg'
+import gitLogo from './assets/images/tech-stack/git.svg'
 import bgStripes from './assets/images/bg-stripes.webp'
 import bgArcs from './assets/images/bg-arcs.webp'
 import bgRounded from './assets/images/bg-rounded.webp'
@@ -78,30 +78,34 @@ export const siteConfig = {
     },
   ],
   technologies: [
+    // 服务端
     { name: 'Go', logo: goLogo, color: '#00ADD8' },
     { name: 'Gin', logo: ginLogo, color: '#008ECF' },
-    { name: 'TypeScript', logo: typescriptLogo, color: '#3178C6' },
-    { name: 'JavaScript', logo: javascriptLogo, color: '#F7DF1E' },
-    { name: 'Python', logo: pythonLogo, color: '#3776AB' },
-    { name: 'React', logo: reactLogo, color: '#61DAFB' },
-    { name: 'Vue', logo: vueLogo, color: '#4FC08D' },
+    { name: 'gRPC', logo: grpcLogo, color: '#244B5A' },
+    { name: 'GORM', logo: gormLogo, color: '#1E94DE' },
+    { name: 'Kafka', logo: kafkaLogo, color: '#231F20' },
     { name: 'Node.js', logo: nodejsLogo, color: '#5FA04E' },
-    { name: 'Tailwind CSS', logo: tailwindcssLogo, color: '#06B6D4' },
-    { name: 'Sass', logo: sassLogo, color: '#CC6699' },
-    { name: 'Vite', logo: viteLogo, color: '#646CFF' },
-    { name: 'Linux', logo: linuxLogo, color: '#FCC624' },
     { name: 'MySQL', logo: mysqlLogo, color: '#4479A1' },
     { name: 'PostgreSQL', logo: postgresqlLogo, color: '#4169E1' },
     { name: 'Redis', logo: redisLogo, color: '#FF4438' },
     { name: 'MongoDB', logo: mongodbLogo, color: '#47A248' },
+    // 前端
+    { name: 'HTML', logo: htmlLogo, color: '#E34F26' },
+    { name: 'CSS', logo: cssLogo, color: '#1572B6' },
+    { name: 'JavaScript', logo: javascriptLogo, color: '#F7DF1E' },
+    { name: 'TypeScript', logo: typescriptLogo, color: '#3178C6' },
+    { name: 'React', logo: reactLogo, color: '#61DAFB' },
+    { name: 'Vue', logo: vueLogo, color: '#4FC08D' },
+    { name: 'Vite', logo: viteLogo, color: '#646CFF' },
+    // 运维
+    { name: 'Linux', logo: linuxLogo, color: '#FCC624' },
     { name: 'Docker', logo: dockerLogo, color: '#2496ED' },
     { name: 'Kubernetes', logo: kubernetesLogo, color: '#326CE5' },
     { name: 'Nginx', logo: nginxLogo, color: '#009639' },
-    { name: 'Git', logo: gitLogo, color: '#F05032' },
-    { name: 'CI/CD', logo: githubActionsLogo, color: '#2088FF' },
     { name: 'Prometheus', logo: prometheusLogo, color: '#E6522C' },
-    { name: 'Grafana', logo: grafanaLogo, color: '#F46800' },
-    { name: 'Jest', logo: jestLogo, color: '#C21325' },
+    { name: 'CI/CD', logo: githubActionsLogo, color: '#2088FF' },
+    // 其他
+    { name: 'Git', logo: gitLogo, color: '#F05032' },
   ],
   /** 个人感想与名言。 */
   testimonials: {
@@ -169,9 +173,9 @@ export const siteConfig = {
   ] satisfies PortfolioItem[],
   articles: [
     {
-      title: '让交互自然一点',
-      summary: '动效如何帮助理解，而不只是装饰。',
-      category: '设计与开发',
+      title: '影视',
+      summary: '在光影与故事里，体验不同的人生。',
+      category: '光影',
       year: '2026.12',
       image: placeholderTeal,
       imageAlt: '轻盈流动的薄荷绿色丝带',
@@ -181,9 +185,9 @@ export const siteConfig = {
       ],
     },
     {
-      title: '复杂系统的简单表达',
-      summary: '关于接口、边界，以及可维护的代码。',
-      category: '工程思考',
+      title: '旅行',
+      summary: '去不同的地方，看不一样的风景。',
+      category: '远方',
       year: '2026.11',
       image: placeholderTeal,
       imageAlt: '规则几何结构与一枚青绿色球体',
@@ -193,9 +197,9 @@ export const siteConfig = {
       ],
     },
     {
-      title: '在日常里寻找灵感',
-      summary: '观察、记录，再把感受带回作品。',
-      category: '生活与灵感',
+      title: '阅读',
+      summary: '在书页之间，保持思考与好奇。',
+      category: '书页',
       year: '2026.10',
       image: placeholderTeal,
       imageAlt: '白色拱门中的青绿色泳池与阳光',

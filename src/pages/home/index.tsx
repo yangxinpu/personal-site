@@ -5,7 +5,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import Lenis from 'lenis'
-import { siteConfig, type PortfolioItem } from '../../config'
+import { siteConfig } from '../../config'
 // import AeroShards from '../../components/aero-shards'
 import ParticleWave from '../../components/particle-wave'
 import logoUrl from '../../assets/images/logo.png'
@@ -21,10 +21,8 @@ const heroImage = placeholderTeal
 
 function Home() {
   const rootRef = useRef<HTMLDivElement>(null)
-  const dialogRef = useRef<HTMLDialogElement>(null)
   const lenisRef = useRef<Lenis | null>(null)
   const [expandedServices, setExpandedServices] = useState<string[]>([siteConfig.services[0].id])
-  const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null)
 
   useEffect(() => {
     const lenis = new Lenis({ autoRaf: true, anchors: true })
@@ -36,28 +34,6 @@ function Home() {
       lenisRef.current = null
     }
   }, [])
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    const previousOverflow = document.body.style.overflow
-
-    if (selectedItem) {
-      if (!dialog?.open) dialog?.showModal()
-    } else if (dialog?.open) {
-      dialog.close()
-    }
-
-    if (selectedItem) {
-      lenisRef.current?.stop()
-      document.body.style.overflow = 'hidden'
-    } else {
-      lenisRef.current?.start()
-    }
-
-    return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [selectedItem])
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -225,8 +201,8 @@ function Home() {
 
       media.add('(prefers-reduced-motion: no-preference)', (motionContext) => {
         let active = true
-        // 逐字弹性入场；媒体入场放在外层，避免和图片磁吸争用 transform。
-        const heroText = SplitText.create('.hero-title', { type: 'chars', smartWrap: false })
+        // 逐词弹性入场；媒体入场放在外层，避免和图片磁吸争用 transform。
+        const heroText = SplitText.create('.hero-title', { type: 'words', smartWrap: false })
         gsap.timeline()
           .from('.hero-backdrop-canvas', {
             opacity: 0,
@@ -235,11 +211,11 @@ function Home() {
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           })
-          .from(heroText.chars, {
+          .from(heroText.words, {
             yPercent: 135,
             opacity: 0,
             duration: 1.1,
-            stagger: 0.035,
+            stagger: 0.12,
             ease: 'power3.out',
           }, 0.42)
           .from('.hero-description-line', {
@@ -391,7 +367,7 @@ function Home() {
 
         // 每张图片独立进入视口后揭示；外层位移、裁切和内层缩放分别处理。
         gsap.utils.toArray<HTMLElement>('.project-card, .note-card').forEach((card) => {
-          const image = card.querySelector<HTMLElement>('[data-magnetic-image]')
+          const image = card.querySelector<HTMLElement>('[data-magnetic-image], .project-image')
           if (!image) return
           gsap.timeline({
             scrollTrigger: {
@@ -420,7 +396,7 @@ function Home() {
               duration: 1.5,
               ease: 'power3.out',
             }, 0)
-            .from(card.querySelectorAll('.project-title-row, .note-category, :scope > time'), {
+            .from(card.querySelectorAll('.project-title-row'), {
               y: 16,
               opacity: 0,
               stagger: 0.04,
@@ -470,7 +446,7 @@ function Home() {
             const height = image.offsetHeight || 1
             const x = pointer ? (pointer.x - box.left) / width : -1
             const y = pointer ? (pointer.y - box.top) / height : -1
-            const inside = !dialogRef.current?.open && x >= 0 && x <= 1 && y >= 0 && y <= 1
+            const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1
             const horizontal = inside ? (x - 0.5) * 2 : 0
             const vertical = inside ? (y - 0.5) * 2 : 0
             const blend = 1 - Math.exp(-Math.min(delta, 48) * 0.014)
@@ -533,24 +509,6 @@ function Home() {
     { scope: rootRef },
   )
 
-  useGSAP(() => {
-    if (!selectedItem) return
-    const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      // 详情正文随弹窗打开入场，每次重新打开都会播放。
-      gsap.from('.detail-summary, .detail-section h3, .detail-section p', {
-        y: 36,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.075,
-        delay: 0.15,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      })
-    })
-    return () => media.revert()
-  }, { scope: dialogRef, dependencies: [selectedItem], revertOnUpdate: true })
-
   // 语义类名保留给动画选择器，页面样式使用规范的 Tailwind 工具类。
   return (
     <div ref={rootRef} className="site-shell overflow-clip **:data-magnetic-image:origin-center **:data-magnetic-image:backface-hidden">
@@ -611,8 +569,8 @@ function Home() {
               <div className="showreel-shade absolute inset-0 [background:linear-gradient(90deg,#000c_0%,#0004_51%,#0000_85%)] [@media_(max-width:_760px)]:[background:linear-gradient(90deg,#000b,#0002)]" />
             </div>
             <div className="showreel-content relative z-1 p-[8%_8%] w-[62%] [&_h2]:text-[clamp(36px,4.1vw,66px)] [&_h2]:font-medium [&_h2]:tracking-[-2px] [&_h2]:leading-[1.3] [&_h2_span]:block [&_p]:text-[18px] [&_p]:leading-[1.8] [&_p]:mt-6 [&_p]:text-[#ffffffce] [&_p]:whitespace-pre-line [@media_(max-width:_1100px)]:w-[70%] [@media_(max-width:_1100px)]:p-[8%] [@media_(max-width:_1100px)]:[&_p]:text-[15px] [@media_(max-width:_1100px)]:[&_h2]:text-[44px] [@media_(max-width:_760px)]:w-full [@media_(max-width:_760px)]:p-[12%_9%] [@media_(max-width:_760px)]:[&_h2]:text-[clamp(31px,7.7vw,45px)] [@media_(max-width:_760px)]:[&_h2]:tracking-[-1px] [@media_(max-width:_760px)]:[&_p]:text-[13px] [@media_(max-width:_760px)]:[&_p]:mt-4.25">
-              <h2><span>代码之外，</span><span>还有想象力。</span></h2>
-              <p>{'探索技术与设计的交汇处，\n让每一次交互都恰到好处。'}</p>
+              <h2><span>Beyond Code</span><span>There's Imagination</span></h2>
+              <p>{'探索技术与设计的交汇处\n让每一次交互都恰到好处'}</p>
             </div>
           </div>
         </section>
@@ -673,20 +631,20 @@ function Home() {
         <section id="works" className="works-section dark-section [background:var(--dark)] text-(--paper) rounded-[70px_70px_0_0] p-[116px_0_110px] [@media_(max-width:_1100px)]:py-23.75 [@media_(max-width:_1100px)]:rounded-[55px_55px_0_0] [@media_(max-width:_760px)]:rounded-[35px_35px_0_0] [@media_(max-width:_760px)]:py-16.25">
           <div className="work-container w-[min(1130px,calc(100%-180px))] mx-auto [@media_(max-width:_1100px)]:w-[calc(100%-110px)] [@media_(max-width:_760px)]:w-[calc(100%-44px)]">
             <div className="works-heading flex items-end justify-between gap-12.5 mb-20.5 [&_.section-title]:text-[clamp(48px,5.2vw,82px)] [&_.section-title]:tracking-[-3px] [&_>_p]:text-[16px] [&_>_p]:leading-[1.8] [&_>_p]:text-[#f3fffbb0] [&_>_p]:pb-2.75 [@media_(max-width:_1100px)]:mb-16.25 [@media_(max-width:_760px)]:items-start [@media_(max-width:_760px)]:flex-col [@media_(max-width:_760px)]:gap-5.5 [@media_(max-width:_760px)]:mb-9 [@media_(max-width:_760px)]:[&_.section-title]:text-[49px] [@media_(max-width:_760px)]:[&_.section-title]:tracking-[-2px] [@media_(max-width:_760px)]:[&_>_p]:text-[13px] [@media_(max-width:_760px)]:[&_>_p]:p-0">
-              <h2 className="section-title text-[clamp(40px,4.2vw,66px)] font-medium tracking-[-2.3px] leading-[1.3] [@media_(max-width:_760px)]:text-[36px] [@media_(max-width:_760px)]:tracking-[-1px]" data-reveal>项目经历</h2>
+              <h2 className="section-title text-[clamp(40px,4.2vw,66px)] font-medium tracking-[-2.3px] leading-[1.3] [@media_(max-width:_760px)]:text-[36px] [@media_(max-width:_760px)]:tracking-[-1px]" data-reveal-whole>项目经历</h2>
             </div>
             <div className="project-grid grid grid-cols-[1fr_1fr] gap-22.5 [@media_(max-width:_1100px)]:gap-13.75 [@media_(max-width:_760px)]:gap-5">
               {[0, 1].map((column) => (
                 <div className="project-column flex flex-col gap-25 nth-2:pt-38.75 [@media_(max-width:_1100px)]:gap-18.75 [@media_(max-width:_1100px)]:nth-2:pt-27.5 [@media_(max-width:_760px)]:gap-10 [@media_(max-width:_760px)]:nth-2:pt-17.5" key={column}>
                   {siteConfig.projects.filter((_, index) => index % 2 === column).map((project) => (
                     <a
-                      className="project-card block text-left p-0 w-full perspective-[1000px] [&:hover_.image-media]:transform-[scale(1.035)] [&:focus-visible_.image-media]:transform-[scale(1.035)]"
+                      className="project-card block text-left p-0 w-full [&:hover_.image-media]:transform-[scale(1.035)] [&:focus-visible_.image-media]:transform-[scale(1.035)]"
                       key={project.title}
                       href={project.link}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <div className="project-image aspect-[0.81] relative overflow-hidden rounded-[25px] [background:#d4e8dd] isolate [&_img]:h-full [&_img]:object-cover [@media_(max-width:_760px)]:rounded-[13px] [@media_(max-width:_760px)]:aspect-[0.73]" data-magnetic-image>
+                      <div className="project-image aspect-[0.81] relative overflow-hidden rounded-[25px] [background:#d4e8dd] isolate [&_img]:h-full [&_img]:object-cover [@media_(max-width:_760px)]:rounded-[13px] [@media_(max-width:_760px)]:aspect-[0.73]">
                         <div className="image-reveal absolute inset-0 origin-center" data-image-reveal>
                           <div className="image-media absolute inset-0 [transition:transform_0.6s_cubic-bezier(0.22,1,0.36,1)]">
                             <img src={project.image || placeholderTeal} alt={project.imageAlt} loading="lazy" decoding="async" draggable={false} />
@@ -694,7 +652,7 @@ function Home() {
                         </div>
                       </div>
                       <div className="project-caption pt-6.25 [&_p]:mt-2.5 [&_p]:text-[16px] [&_p]:leading-[1.7] [&_p]:text-[#ebf8f0d1] [@media_(max-width:_760px)]:pt-4 [@media_(max-width:_760px)]:[&_p]:text-[12px] [@media_(max-width:_760px)]:[&_p]:leading-[1.9] [@media_(max-width:_760px)]:[&_p]:mt-1.5">
-                        <div className="project-title-row flex justify-between items-center gap-4.5 [&_h3]:text-[24px] [&_h3]:font-medium [&_h3]:tracking-[-0.5px] [&_>_span]:text-[11px] [&_>_span]:text-[#d2eee1a8] [@media_(max-width:_760px)]:[&_h3]:text-[18px] [@media_(max-width:_760px)]:[&_>_span]:hidden"><h3>{project.title}</h3><span>{project.category}</span></div>
+                        <div className="project-title-row flex justify-between items-center gap-4.5 [&_h3]:text-[24px] [&_h3]:font-medium [&_h3]:tracking-[-0.5px] [@media_(max-width:_760px)]:[&_h3]:text-[18px]"><h3>{project.title}</h3></div>
                         <p>{project.summary}</p>
                       </div>
                     </a>
@@ -707,10 +665,10 @@ function Home() {
 
         <section id="clients" className="clients-section [--clients-unit:2.66667vw] relative pt-[calc(var(--clients-unit)*8)] mb-[calc(var(--clients-unit)*8)] [background:#fff] text-black [@media_(min-width:_768px)]:[--clients-unit:min(0.625vw,10px)] [@media_(min-width:_768px)]:pt-[calc(var(--clients-unit)*15)] [@media_(min-width:_768px)]:mb-[calc(var(--clients-unit)*15)] [@media_(min-width:_768px)]:rounded-[calc(var(--clients-unit)*8)]" aria-labelledby="clients-title">
           <div className="clients-container px-[calc(var(--clients-unit)*1.5)] [@media_(min-width:_768px)]:max-w-[1600px] [@media_(min-width:_768px)]:mx-auto [@media_(min-width:_768px)]:px-[calc(var(--clients-unit)*24)]">
-            <h2 id="clients-title" className="clients-title m-[0_0_calc(var(--clients-unit)*4)] font-[Arial,'Noto_Sans_SC',sans-serif] text-[calc(var(--clients-unit)*4.5)] font-medium leading-none tracking-[-0.02em] text-center [@media_(min-width:_768px)]:mb-[calc(var(--clients-unit)*12)] [@media_(min-width:_768px)]:text-[calc(var(--clients-unit)*8)]">{siteConfig.testimonials.title}</h2>
+            <h2 id="clients-title" className="clients-title m-[0_0_calc(var(--clients-unit)*4)] font-[Arial,'Noto_Sans_SC',sans-serif] text-[calc(var(--clients-unit)*5.6)] font-medium leading-none tracking-[-0.02em] text-center [@media_(min-width:_768px)]:mb-[calc(var(--clients-unit)*12)] [@media_(min-width:_768px)]:text-[calc(var(--clients-unit)*10)]" data-reveal-whole>{siteConfig.testimonials.title}</h2>
             <div className="client-testimonials grid gap-[calc(var(--clients-unit)*0.8)] relative [@media_(min-width:_768px)]:flex [@media_(min-width:_768px)]:flex-wrap [@media_(min-width:_768px)]:justify-center [@media_(min-width:_768px)]:items-start [@media_(min-width:_768px)]:mx-[calc(var(--clients-unit)*-10)]">
-              {siteConfig.testimonials.items.map((testimonial) => (
-                <figure className="client-testimonial m-0 p-[calc(var(--clients-unit)*3)] [background:#f1f3fa] rounded-[calc(var(--clients-unit)*0.8)] overflow-hidden even:[background:#e3f5f3] [@media_(min-width:_768px)]:relative [@media_(min-width:_768px)]:z-1 [@media_(min-width:_768px)]:shrink-0 [@media_(min-width:_768px)]:w-[calc(var(--clients-unit)*40)] [@media_(min-width:_768px)]:p-[calc(var(--clients-unit)*5)] [@media_(min-width:_768px)]:[border:4px_solid_white] [@media_(min-width:_768px)]:nth-2:z-0 [@media_(min-width:_768px)]:nth-5:[background:#e3f5f3]" key={testimonial.client}>
+              {siteConfig.testimonials.items.map((testimonial, index) => (
+                <figure className="client-testimonial m-0 p-[calc(var(--clients-unit)*3)] [background:#f1f3fa] rounded-[calc(var(--clients-unit)*0.8)] overflow-hidden even:[background:#e3f5f3] [@media_(min-width:_768px)]:relative [@media_(min-width:_768px)]:z-1 [@media_(min-width:_768px)]:shrink-0 [@media_(min-width:_768px)]:w-[calc(var(--clients-unit)*40)] [@media_(min-width:_768px)]:p-[calc(var(--clients-unit)*5)] [@media_(min-width:_768px)]:[border:4px_solid_white] [@media_(min-width:_768px)]:nth-2:z-0 [@media_(min-width:_768px)]:nth-5:[background:#e3f5f3]" key={`${testimonial.client}-${index}`}>
                   <svg className="client-quotes block w-[calc(var(--clients-unit)*4)] h-[calc(var(--clients-unit)*2.4)] mb-[calc(var(--clients-unit)*1.6)] [@media_(min-width:_768px)]:mb-[calc(var(--clients-unit)*3.2)]" viewBox="0 0 40 24" fill="none" aria-hidden="true">
                     <g fill="currentColor" opacity="0.1">
                       <path d="M31.25 0a8.7 8.7 0 0 1 6.18 2.6A9 9 0 0 1 40 8.87l-.01.43c-.23 8.6-5.37 13.4-15.7 14.7h-.08a.65.65 0 0 1-.61-.45.7.7 0 0 1 .22-.74c2.8-2.1 4.21-3.91 4.38-5.63a8.8 8.8 0 0 1-5.35-5.8 9 9 0 0 1 1.39-7.82 8.7 8.7 0 0 1 7-3.56M3.75 1.6A8.66 8.66 0 0 1 15.3 2.97a9 9 0 0 1 2.22 5.89l-.02.43c-.22 8.6-5.36 13.4-15.7 14.7h-.08a.65.65 0 0 1-.6-.45.7.7 0 0 1 .22-.73c2.8-2.11 4.2-3.92 4.38-5.64a8.8 8.8 0 0 1-4.68-4.14A9 9 0 0 1 3.75 1.59" />
@@ -728,11 +686,11 @@ function Home() {
         <section id="notes" className="[background:var(--dark)] text-(--paper) rounded-[60px_60px_0_0] py-[95px_104px] [@media_(max-width:_760px)]:py-16.25 [@media_(max-width:_760px)]:rounded-[35px_35px_0_0]">
           <div className="w-[min(1370px,calc(100%-120px))] mx-auto [@media_(max-width:_1100px)]:w-[calc(100%-80px)] [@media_(max-width:_760px)]:w-[calc(100%-44px)]">
             <div className="notes-heading flex items-end justify-between gap-7.5 mb-13.25 [@media_(max-width:_760px)]:flex-col [@media_(max-width:_760px)]:items-start [@media_(max-width:_760px)]:gap-5 [@media_(max-width:_760px)]:mb-7.5">
-              <h2 className="text-[clamp(40px,4.2vw,66px)] font-medium tracking-[-2.3px] leading-[1.3] [@media_(max-width:_760px)]:text-[36px] [@media_(max-width:_760px)]:tracking-[-1px]" data-reveal-whole>想法与日常</h2>
+              <h2 className="text-[clamp(40px,4.2vw,66px)] font-medium tracking-[-2.3px] leading-[1.3] [@media_(max-width:_760px)]:text-[36px] [@media_(max-width:_760px)]:tracking-[-1px]" data-reveal-whole>爱好与日常</h2>
             </div>
             <div className="grid grid-cols-[repeat(3,1fr)] gap-9 [@media_(max-width:_1100px)]:gap-6 [@media_(max-width:_760px)]:grid-cols-[1fr] [@media_(max-width:_760px)]:gap-9.5">
               {siteConfig.articles.map((article) => (
-                <button className="note-card p-0 text-left min-w-0 perspective-[1000px] [&_h3]:mt-2.5 [&_h3]:font-medium [&_h3]:text-[23px] [&_h3]:tracking-[-0.5px] [&_p]:mt-3 [&_p]:text-[13px] [&_p]:leading-[1.85] [&_p]:text-[#e0f3e8b3] [&_time]:block [&_time]:mt-5 [&_time]:text-[11px] [&_time]:text-[#e0f3e880] [&:hover_.image-media]:transform-[scale(1.035)] [&:focus-visible_.image-media]:transform-[scale(1.035)] [@media_(max-width:_1100px)]:[&_h3]:text-[20px] [@media_(max-width:_760px)]:[&_h3]:text-[23px] [@media_(max-width:_760px)]:[&_time]:mt-3.75" key={article.title} type="button" onClick={() => setSelectedItem(article)}>
+                <div className="note-card p-0 text-left min-w-0 [&_h3]:mt-2.5 [&_h3]:font-medium [&_h3]:text-[23px] [&_h3]:tracking-[-0.5px] [&_p]:mt-3 [&_p]:text-[13px] [&_p]:leading-[1.85] [&_p]:text-[#e0f3e8b3] [&:hover_.image-media]:transform-[scale(1.035)] [@media_(max-width:_1100px)]:[&_h3]:text-[20px] [@media_(max-width:_760px)]:[&_h3]:text-[23px]" key={article.title}>
                   <div className="aspect-[1.48] relative rounded-[18px] overflow-hidden [background:#aac5ba] [&_img]:h-full [&_img]:object-cover [@media_(max-width:_760px)]:aspect-[1.65] [@media_(max-width:_760px)]:rounded-[15px]" data-magnetic-image>
                     <div className="absolute inset-0 origin-center" data-image-reveal>
                       <div className="image-media absolute inset-0 [transition:transform_0.6s_cubic-bezier(0.22,1,0.36,1)]">
@@ -740,19 +698,17 @@ function Home() {
                       </div>
                     </div>
                   </div>
-                  <span className="note-category inline-block mt-5.75 text-[11px] text-[#e0f3e8a6] [@media_(max-width:_760px)]:mt-4.25">{article.category}</span>
                   <h3>{article.title}</h3>
                   <p>{article.summary}</p>
-                  <time>{article.year}</time>
-                </button>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         <section id="contact" style={{ backgroundImage: `url(${bgChevron})` }} className="contact-section w-full pt-33.75 pb-31.25 px-[60px] text-center text-(--paper) bg-cover bg-center bg-no-repeat [&_h2]:text-[clamp(60px,6.7vw,104px)] [&_h2]:tracking-[-4.5px] [&_h2]:font-medium [&_h2]:leading-[1.28] [&_>_p]:mt-7.5 [&_>_p]:whitespace-pre-line [&_>_p]:text-[17px] [&_>_p]:leading-[1.9] [&_>_p]:text-[#e0f3e8b3] [@media_(max-width:_760px)]:px-5.5 [@media_(max-width:_760px)]:pt-18.75 [@media_(max-width:_760px)]:pb-18.75 [@media_(max-width:_760px)]:[&_h2]:text-[62px] [@media_(max-width:_760px)]:[&_h2]:tracking-[-2px] [@media_(max-width:_760px)]:[&_>_p]:text-[14px] [@media_(max-width:_760px)]:[&_>_p]:mt-6">
-          <h2 data-reveal>一起做点<br />不一样的。</h2>
-          <p>{'一个新的想法，一个需要解决的问题，\n或者只是打个招呼。都欢迎。'}</p>
+          <h2 data-reveal-whole>真正的大师<br />永远怀着一颗学徒的心</h2>
+          <p>{'不积跬步无以至千里，只有持续的学习才能不断的进步'}</p>
         </section>
       </main>
 
@@ -782,29 +738,6 @@ function Home() {
           </div>
         </div>
       </footer>
-
-      <dialog
-        ref={dialogRef}
-        className="detail-dialog [border:0] p-0 [background:var(--paper)] text-(--ink) w-[min(940px,calc(100%-40px))] max-h-[calc(100dvh-60px)] rounded-3xl scrollbar-none [&::-webkit-scrollbar]:hidden backdrop:[background:#000c] backdrop:[backdrop-filter:blur(10px)] [[open]]:animate-[detail-enter_0.4s_cubic-bezier(0.22,1,0.36,1)] [@media_(max-width:_760px)]:w-[calc(100%-24px)] [@media_(max-width:_760px)]:max-h-[calc(100dvh-30px)] [@media_(max-width:_760px)]:rounded-[18px]"
-        aria-labelledby="detail-title"
-        data-lenis-prevent
-        onCancel={() => setSelectedItem(null)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) setSelectedItem(null)
-        }}
-      >
-        {selectedItem && (
-          <article className="detail-content p-[40px_70px_65px] [&_h2]:font-medium [&_h2]:text-[62px] [&_h2]:tracking-[-2px] [&_h2]:leading-[1.3] [&_>_.pill-button]:mt-10.5 [@media_(max-width:_760px)]:p-[23px_25px_40px] [@media_(max-width:_760px)]:[&_h2]:text-[42px]">
-            <div className="detail-toolbar flex justify-between items-center gap-5 mb-12.5 text-[12px] text-(--muted) [@media_(max-width:_760px)]:mb-7.5 [@media_(max-width:_760px)]:text-[10px]"><span>{selectedItem.category} / {selectedItem.year}</span><button className="detail-close inline-flex items-center gap-4.5 p-[9px_0_9px_12px] [&_span]:font-[sans-serif] [&_span]:text-[25px]" type="button" onClick={() => setSelectedItem(null)}>关闭<span>×</span></button></div>
-            <h2 id="detail-title">{selectedItem.title}</h2>
-            <p className="detail-summary my-[20px_35px] text-[20px] leading-[1.7] [@media_(max-width:_760px)]:text-[16px] [@media_(max-width:_760px)]:my-[15px_25px]">{selectedItem.summary}</p>
-            <img className="detail-image aspect-[1.35] object-cover rounded-[17px] [@media_(max-width:_760px)]:rounded-xl" src={selectedItem.image || placeholderTeal} alt={selectedItem.imageAlt} />
-            {selectedItem.stack && <div className="detail-stack flex flex-wrap gap-2.5 mt-6.25 [&_span]:[border:1px_solid_var(--line)] [&_span]:rounded-[50px] [&_span]:p-[8px_14px] [&_span]:text-[12px]">{selectedItem.stack.map((technology) => <span key={technology}>{technology}</span>)}</div>}
-            {selectedItem.sections?.map((section) => <section className="detail-section mt-10 [&_h3]:text-[24px] [&_h3]:font-medium [&_p]:text-[16px] [&_p]:leading-loose [&_p]:text-(--muted) [&_p]:mt-4 [@media_(max-width:_760px)]:[&_h3]:text-[21px] [@media_(max-width:_760px)]:[&_p]:text-[14px]" key={section.heading}><h3>{section.heading}</h3><p>{section.text}</p></section>)}
-            {selectedItem.link && <a className="pill-button inline-flex items-center justify-center gap-7.5 p-[21px_34px] [background:var(--teal)] text-[white] rounded-[100px] text-[17px] leading-[1.2] min-h-16.25 [transition:background_0.3s,color_0.3s] [&:hover]:[background:#0b6150] [&_>_span]:font-[sans-serif] [&_>_span]:text-[24px] [&_>_span]:[transition:transform_0.35s_cubic-bezier(0.34,1.56,0.64,1)] [&:hover_>_span]:transform-[translate(3px,-3px)]" href={selectedItem.link} target="_blank" rel="noreferrer">前往 GitHub<span>↗</span></a>}
-          </article>
-        )}
-      </dialog>
     </div>
   )
 }

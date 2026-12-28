@@ -56,9 +56,4 @@
       @apply [animation-duration:0.01ms]! [animation-iteration-count:1]! duration-[0.01ms]!;
     }
   }
-
-  @keyframes detail-enter {
-    from { opacity: 0; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 }
