@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router'
+import Cyberpunk from '../pages/cyberpunk'
 import Home from '../pages/home'
 
 export const router = createBrowserRouter(
@@ -10,6 +11,10 @@ export const router = createBrowserRouter(
     {
       path: '/home',
       element: <Home />,
+    },
+    {
+      path: '/cyberpunk',
+      element: <Cyberpunk />,
     },
   ],
   {
