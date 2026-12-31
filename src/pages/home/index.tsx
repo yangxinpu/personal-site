@@ -25,11 +25,14 @@ function Home() {
   const [expandedServices, setExpandedServices] = useState<string[]>([siteConfig.services[0].id])
 
   useEffect(() => {
+    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+    if (icon) icon.href = import.meta.env.BASE_URL + 'logo.svg'
     const lenis = new Lenis({ autoRaf: true, anchors: true })
     lenisRef.current = lenis
     lenis.on('scroll', ScrollTrigger.update)
 
     return () => {
+      if (icon) icon.href = 'data:,'
       lenis.destroy()
       lenisRef.current = null
     }

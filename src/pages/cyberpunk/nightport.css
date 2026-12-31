@@ -1,0 +1,341 @@
+@reference "../../index.css";
+.neon-city {
+  --aqua: #00f5d4;
+  --edge: rgb(141 203 214 / 0.3);
+  --plate: rgb(8 15 28 / 0.87);
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  @apply fixed inset-0 overflow-hidden;
+  isolation: isolate;
+  background: #05070b;
+  color: #d8e3ec;
+  font:
+    14px/1.5 Arial,
+    'PingFang SC',
+    sans-serif;
+}
+.nc-world {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+.nc-world canvas {
+  display: block;
+  outline: none;
+  touch-action: none;
+}
+.nc-header,
+.nc-footer,
+.nc-panel-head,
+.nc-brand,
+.nc-status small {
+  display: flex;
+  align-items: center;
+}
+.nc-header,
+.nc-footer,
+.nc-panel-head {
+  justify-content: space-between;
+}
+.nc-header {
+  position: absolute;
+  inset: 0 0 auto;
+  gap: 18px;
+  padding: 20px clamp(16px, 3vw, 48px);
+  background: linear-gradient(#05070bd9, transparent);
+  pointer-events: none;
+}
+.nc-header > * {
+  pointer-events: auto;
+}
+.nc-brand {
+  gap: 10px;
+  white-space: nowrap;
+  color: #ebfbff;
+}
+.nc-brand svg {
+  color: var(--aqua);
+}
+.nc-brand strong {
+  font:
+    800 clamp(18px, 2.15vw, 31px) / 1 Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.nc-header nav {
+  display: flex;
+  border: 1px solid var(--edge);
+  background: var(--plate);
+}
+.nc-header nav button {
+  font: 11px var(--mono);
+  letter-spacing: 0.08em;
+  color: #a8bdce;
+  padding: 13px 16px;
+  border-bottom: 2px solid transparent;
+}
+.nc-header nav button[aria-pressed='true'] {
+  border-bottom-color: var(--aqua);
+  color: #aaffee;
+  background: #0c3037;
+}
+.neon-city button:hover {
+  color: #fff;
+}
+.neon-city button:focus-visible,
+.neon-city a:focus-visible {
+  outline: 2px solid var(--aqua);
+  outline-offset: 2px;
+}
+.nc-status {
+  position: absolute;
+  left: clamp(16px, 3vw, 48px);
+  bottom: 82px;
+  padding: 13px 18px 14px;
+  border-left: 2px solid var(--aqua);
+  background: var(--plate);
+  min-width: 170px;
+  pointer-events: none;
+}
+.nc-status button {
+  pointer-events: auto;
+  color: var(--aqua);
+  padding: 6px 0;
+}
+.nc-status small,
+.nc-arrival small {
+  font: 10px var(--mono);
+  letter-spacing: 0.13em;
+  color: #85e9df;
+}
+.nc-status small {
+  gap: 7px;
+}
+.nc-status small i {
+  width: 5px;
+  height: 5px;
+  background: var(--aqua);
+  border-radius: 50%;
+}
+.nc-status h1 {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 5px 0 8px;
+  letter-spacing: 0.04em;
+}
+.nc-status dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 16px;
+  margin: 0;
+  font: 10px/1.5 var(--mono);
+}
+.nc-status dt {
+  color: #9cafbd;
+}
+.nc-status .nc-boundary-notice {
+  margin: 9px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid #ad814c69;
+  color: #ffd198;
+  font: 11px var(--mono);
+}
+.nc-status dd {
+  margin: 0;
+  text-align: right;
+  color: #f1f7ff;
+}
+.nc-footer {
+  position: absolute;
+  inset: auto 0 0;
+  gap: 8px;
+  padding: 17px clamp(16px, 3vw, 48px);
+  border-top: 1px solid var(--edge);
+  background: #070e1ace;
+  color: #b0c1cf;
+  font-size: 11px;
+  pointer-events: none;
+}
+.nc-footer b {
+  color: #e8fbff;
+  font: 11px var(--mono);
+  margin: 0 3px 0 12px;
+}
+.nc-footer b:first-child {
+  margin-left: 0;
+}
+.nc-aim,
+.nc-arrival {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.nc-aim {
+  top: 50%;
+  line-height: 0;
+  pointer-events: none;
+  font: 14px/0 var(--mono);
+  color: #d7fff3aa;
+  text-shadow: 0 1px 4px #051121;
+}
+.nc-arrival {
+  top: 45%;
+  padding: 20px 26px;
+  text-align: center;
+  min-width: 210px;
+  border: 1px solid var(--edge);
+  background: var(--plate);
+}
+.nc-arrival h1 {
+  font-size: 24px;
+  margin: 6px 0;
+}
+.nc-arrival progress {
+  width: 100px;
+  height: 3px;
+  accent-color: var(--aqua);
+  vertical-align: middle;
+  margin-right: 9px;
+}
+.nc-arrival span {
+  font: 11px var(--mono);
+}
+.nc-arrival button {
+  margin-top: 12px;
+}
+.nc-intro {
+  pointer-events: none;
+  animation: nc-arrive 1.4s both;
+}
+@keyframes nc-arrive {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.nc-panel {
+  position: absolute;
+  right: clamp(16px, 3vw, 48px);
+  top: 82px;
+  width: min(350px, calc(100% - 32px));
+  max-height: calc(100dvh - 146px);
+  overflow: auto;
+  background: var(--plate);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(12px);
+  padding: 17px 19px 20px;
+}
+.nc-panel-head {
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+.nc-panel-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.nc-panel-head button {
+  width: 30px;
+  height: 30px;
+  font: 24px/1 var(--mono);
+  color: #a8bdce;
+}
+.nc-choices label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #51647252;
+}
+.nc-choices input {
+  accent-color: var(--aqua);
+}
+.nc-choices input[type='range'] {
+  width: 45%;
+}
+.nc-choices input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+.nc-touch {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .nc-header {
+    padding: 12px;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .nc-brand {
+    gap: 4px;
+  }
+  .nc-brand svg {
+    width: 21px;
+    height: 23px;
+  }
+  .nc-brand strong {
+    font-size: 15px;
+  }
+  .nc-header nav button {
+    font-size: 9px;
+    letter-spacing: 0;
+    padding: 8px 5px;
+  }
+  .nc-status {
+    left: 12px;
+    bottom: 38px;
+    padding: 8px 10px;
+    min-width: 116px;
+  }
+  .nc-status h1 {
+    font-size: 15px;
+    margin: 2px 0 5px;
+  }
+  .nc-status small {
+    font-size: 8px;
+  }
+  .nc-status dl {
+    font-size: 9px;
+    gap: 1px 5px;
+  }
+  .nc-footer {
+    padding: 7px 12px;
+    font-size: 10px;
+  }
+  .nc-footer div {
+    display: none;
+  }
+  .nc-panel {
+    top: 54px;
+    right: 12px;
+    max-height: calc(100dvh - 92px);
+    width: min(340px, calc(100% - 24px));
+    z-index: 2;
+  }
+  .nc-touch {
+    position: absolute;
+    right: 12px;
+    bottom: 38px;
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    gap: 3px;
+  }
+  .nc-touch button {
+    height: 38px;
+    touch-action: none;
+    user-select: none;
+    font-size: 12px;
+    background: var(--plate);
+    border: 1px solid var(--edge);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-intro {
+    animation: none;
+  }
+}

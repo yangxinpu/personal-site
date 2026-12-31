@@ -1,6 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router'
-import Cyberpunk from '../pages/cyberpunk'
-import Home from '../pages/home'
+import Cyberpunk from '../pages/cyberpunk/index.ts'
 
 export const router = createBrowserRouter(
   [
@@ -10,7 +9,8 @@ export const router = createBrowserRouter(
     },
     {
       path: '/home',
-      element: <Home />,
+      lazy: () => import('../pages/home/route'),
+      HydrateFallback: () => null,
     },
     {
       path: '/cyberpunk',
