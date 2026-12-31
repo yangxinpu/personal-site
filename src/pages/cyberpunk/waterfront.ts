@@ -10,6 +10,7 @@ import {
   towerParts,
   towerRoof,
   podiumHeight,
+  dockApproaches,
   type Site,
 } from './layout'
 import { atmosphere, airLane, beaconBeam, flightBoundary, horizon } from './airway'
@@ -277,19 +278,26 @@ export function buildWaterfront() {
       2.1,
     ),
   )
-  const vanes = [
-    { x: 1, y: 48, z: 18 },
-    { x: 42, y: 48, z: -110 },
-    { x: -84, y: 35, z: -20 },
-  ].map((p) => {
+  // Each enterable landmark is linked to a trunk lane by its own directional guide lane.
+  for (const guide of dockApproaches) group.add(airLane(guide.points, guide.color, clock, 1.7))
+  const vane = (x: number, y: number, z: number, color = 0x59d9bb) => {
     const g = guideVane()
-    g.position.set(p.x, p.y, p.z)
+    g.position.set(x, y, z)
     group.add(g)
-    const beam = beaconBeam(25, 3.7, 0x59d9bb)
-    beam.position.set(p.x, p.y - 17, p.z)
+    const beam = beaconBeam(25, 3.7, color)
+    beam.position.set(x, y - 17, z)
     group.add(beam)
     return g
-  })
+  }
+  const vanes = [
+    vane(1, 48, 18),
+    vane(42, 48, -110),
+    vane(-84, 35, -20),
+    ...dockApproaches.map((guide) => {
+      const roof = towerRoof(guide.site)
+      return vane(roof.x, guide.site.h + 26, roof.z, guide.color)
+    }),
+  ]
   const storefrontSigns = new T.Group()
   storefrontSigns.name = 'podium-advertisements'
   signs.mount(storefrontSigns)

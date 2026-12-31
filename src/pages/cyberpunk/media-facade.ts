@@ -26,8 +26,7 @@ const colors = brands
   })
   .join('\n')
 
-export const facadeMedia = `
-  varying vec3 mediaCoords, mediaFormat;
+export const glyphMedia = `
   float strokeDistance(vec2 p,vec2 a,vec2 b){
     vec2 ab=b-a;return length(p-a-ab*clamp(dot(p-a,ab)/dot(ab,ab),0.,1.));
   }
@@ -71,6 +70,10 @@ export const facadeMedia = `
     float second=abs(length(vec2(q.x*1.9,q.y))-.66);
     return max(1.-smoothstep(.026,.052+aa,min(orbit,second)),1.-smoothstep(.11,.17,r));
   }
+`
+export const facadeMedia = `
+  varying vec3 mediaCoords, mediaFormat;
+  ${glyphMedia}
   vec4 campaignLight(float time){
     float code=mediaFormat.z;
     if(abs(code)<.5 || abs(normalize(wallNormal).y)>.72)return vec4(0.);

@@ -205,8 +205,8 @@ export function advertMount(
       .map((w) => w.levels[w.levels.length - 1])
       .reduce((a, b) => (a[0] > b[0] ? a : b))
     const [y, w, d, x = 0, z = 0] = roof
-    const scale = (Math.min(w * width, d * depth) * (anchor ? 1.8 : 1.55)) / 12
-    return { x: x * width, y: y * height + 3 * scale, z: z * depth, scale }
+    const scale = (Math.min(w * width, d * depth) * (anchor ? 1.22 : 1.38)) / 12
+    return { x: x * width, y: y * height, z: z * depth, scale }
   }
   const [wing, level] = profile.signBay,
     { cut, levels } = profile.wings[wing]

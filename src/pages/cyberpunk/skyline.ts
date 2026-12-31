@@ -4,10 +4,12 @@ import { neonSigns } from './neon'
 import { districtAt } from './layout'
 import { brands } from './campaigns'
 import { skylineProfiles, skylineShell, advertMount } from './skyline-profiles'
+import { buildRooftopAds, type RooftopAd } from './rooftop-ads'
 
 export function buildSkyline(facade: T.ShaderMaterial, clock: { value: number }) {
   const group = new T.Group(),
     signs = neonSigns(clock),
+    roofAds: RooftopAd[] = [],
     pose = new T.Object3D()
   const batches = skylineProfiles.map(() => ({
     matrices: [] as T.Matrix4[],
@@ -71,15 +73,21 @@ export function buildSkyline(facade: T.ShaderMaterial, clock: { value: number })
           rooftop = false
           mount = advertMount(skylineProfiles[family], false, width, height, depth, anchor)
         }
-        signs.place(
-          brand,
-          !rooftop,
-          x + nz * mount.x + nx * mount.z,
-          mount.y,
-          z - nx * mount.x + nz * mount.z,
-          yaw,
-          mount.scale,
-        )
+        const adX = x + nz * mount.x + nx * mount.z,
+          adZ = z - nx * mount.x + nz * mount.z
+        if (rooftop) {
+          roofAds.push({
+            x: adX,
+            y: mount.y,
+            z: adZ,
+            yaw,
+            width: mount.scale * 8.5,
+            // Anchor towers and a scattered subset of tall rooftops stack their square ad into the sky.
+            sky: anchor || (column * 5 + side * 3 + ring * 7) % 6 === 0,
+          })
+        } else {
+          signs.place(brand, true, adX, mount.y, adZ, yaw, mount.scale)
+        }
       }
     }
   }
@@ -102,5 +110,6 @@ export function buildSkyline(facade: T.ShaderMaterial, clock: { value: number })
   ads.name = 'skyline-advertisements'
   signs.mount(ads)
   group.add(ads)
+  group.add(buildRooftopAds(roofAds, clock))
   return group
 }

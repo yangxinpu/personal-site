@@ -59,39 +59,182 @@ const dockFrontage: Record<string, [height: number, width: number, style: number
   '3:5': [70, 30, 2],
   '4:5': [157, 24, 3],
 }
+const towerTypes = ['办公楼', '研发中心', '商务楼', '数据中心']
+const gutter = 3.4
+const seeded = (...values: number[]) => {
+  let hash = 2166136261
+  for (const value of values) {
+    hash ^= Math.imul(value + 0x9e3779b9, 0x85ebca6b)
+    hash = Math.imul(hash ^ (hash >>> 13), 0xc2b2ae35)
+  }
+  return ((hash >>> 0) % 100000) / 100000
+}
+const roofHeight = (value: number) => Math.max(18, Math.round(value / 3.6) * 3.6)
+function addSite(
+  row: number,
+  site: Pick<Site, 'id' | 'x' | 'z' | 'w' | 'd' | 'h' | 'style' | 'campaign' | 'kit'> & { name?: string },
+) {
+  const district = districtAt(site.x, site.z)
+  sites.push({
+    ...site,
+    district,
+    name: site.name ?? districts[district].name + String(row + 1).padStart(2, '0') + '号' + towerTypes[site.style],
+  })
+}
+// Blocks are no longer one tower per cell: plots stagger towards street edges, some stay
+// open as plazas, and others split into pairs of slim towers of different heights.
 for (let col = 0; col < streets.length - 1; col++) {
   for (let row = 0; row < avenues.length - 1; row++) {
-    const hash = (col * 41 + row * 73 + col * row * 17) % 97
-    const middle = (streets[col] + streets[col + 1]) / 2
-    const x = middle + (Math.abs(middle) === 21 ? Math.sign(middle) * 5 : 0) + ((hash % 5) - 2) * 0.65,
-      z = (avenues[row] + avenues[row + 1]) / 2 + ((hash % 7) - 3) * 0.65
-    const id = col + ':' + row,
-      district = districtAt(x, z),
-      special = destinations[id],
-      frontage = dockFrontage[id]
-    const types = ['办公楼', '研发中心', '商务楼', '数据中心']
-    const style = frontage?.[2] ?? (col + Math.floor(row / 3)) % 4
-    const width = frontage?.[1] ?? 22 + (hash % 10),
-      depth = 24 + ((hash * 3) % 9)
-    sites.push({
-      id,
-      district,
-      x,
-      z,
-      w: width,
-      d: depth,
-      h:
-        frontage?.[0] ??
-        Math.round((Math.min(width, depth) * ([3.2, 4.6, 4.1, 2.85][style] + (hash % 13) * 0.085)) / 3.6) *
-          3.6,
-      style,
-      campaign: mediaTowers[id] ?? ((col + row) % 4 !== 0 ? -(1 + ((col * 3 + row) % 5)) : 0),
-      name: special?.[0] ?? districts[district].name + String(row + 1).padStart(2, '0') + '号' + types[style],
-      kit: special?.[1],
-    })
+    const id = col + ':' + row
+    const x0 = streets[col],
+      x1 = streets[col + 1],
+      z0 = avenues[row],
+      z1 = avenues[row + 1]
+    const middleX = (x0 + x1) / 2,
+      middleZ = (z0 + z1) / 2,
+      cellW = x1 - x0,
+      cellD = z1 - z0
+    const special = destinations[id],
+      frontage = dockFrontage[id],
+      media = mediaTowers[id]
+    const style = Math.floor(seeded(col, row, 2) * 4)
+    const factor = [3.2, 4.6, 4.1, 2.85][style]
+    if (frontage) {
+      const [h, w, frontStyle] = frontage
+      const hash = (col * 41 + row * 73 + col * row * 17) % 97
+      const x = middleX + (Math.abs(middleX) === 21 ? Math.sign(middleX) * 1.5 : 0)
+      const z = middleZ + (seeded(col, row, 1) - 0.5) * 4
+      addSite(row, {
+        id,
+        x,
+        z,
+        w,
+        d: 24 + ((hash * 3) % 9),
+        h,
+        style: frontStyle,
+        campaign: media ?? ((col + row) % 4 !== 0 ? -(1 + ((col * 3 + row) % 5)) : 0),
+        name: special?.[0],
+        kit: special?.[1],
+      })
+    } else if (special) {
+      const w = 23 + seeded(col, row, 3) * 8
+      const d = 25 + seeded(col, row, 4) * 7
+      const maxX = Math.max(0, (cellW - w) / 2 - gutter - 1.2)
+      const maxZ = Math.max(0, (cellD - d) / 2 - gutter - 1.2)
+      const x = middleX + (seeded(col, row, 5) * 2 - 1) * Math.min(1.8, maxX)
+      const z = middleZ + (seeded(col, row, 6) * 2 - 1) * Math.min(1.8, maxZ)
+      const mult = 1.05 + seeded(col, row, 7) * 0.45
+      addSite(row, {
+        id,
+        x,
+        z,
+        w,
+        d,
+        h: Math.max(104.4, roofHeight(Math.min(w, d) * factor * mult)),
+        style,
+        campaign: media ?? -(1 + ((col * 3 + row) % 5)),
+        name: special[0],
+        kit: special[1],
+      })
+    } else if (media) {
+      const w = 25 + seeded(col, row, 3) * 8
+      const d = 26 + seeded(col, row, 4) * 7
+      const maxX = Math.max(0, (cellW - w) / 2 - gutter)
+      const maxZ = Math.max(0, (cellD - d) / 2 - gutter)
+      const x = middleX + (seeded(col, row, 5) * 2 - 1) * maxX
+      const z = middleZ + (seeded(col, row, 6) * 2 - 1) * maxZ
+      const mult = 0.9 + seeded(col, row, 7) * 0.75
+      addSite(row, {
+        id,
+        x,
+        z,
+        w,
+        d,
+        h: Math.max(126, roofHeight(Math.min(w, d) * factor * mult)),
+        style,
+        campaign: media,
+      })
+    } else if (seeded(col, row, 10) >= 0.17) {
+      if (seeded(col, row, 11) < 0.16) {
+        const gap = 5 + seeded(col, row, 12) * 4
+        const lot = (cellW - gutter * 2 - gap) / 2
+        const wA = Math.min(lot, 13 + seeded(col, row, 14) * 5)
+        const wB = Math.min(lot, 13 + seeded(col, row, 15) * 5)
+        const pair: [string, number, number, number][] = [
+          ['a', middleX - gap / 2 - wA / 2, wA, 31],
+          ['b', middleX + gap / 2 + wB / 2, wB, 41],
+        ]
+        for (const [suffix, rawX, w, salt] of pair) {
+          const twinStyle = Math.floor(seeded(col, row, salt) * 4)
+          const d = 21 + seeded(col, row, salt + 1) * 11
+          const maxZ = Math.max(0, (cellD - d) / 2 - gutter)
+          const z = middleZ + (seeded(col, row, salt + 2) * 2 - 1) * maxZ
+          const x = Math.min(x1 - gutter - w / 2, Math.max(x0 + gutter + w / 2, rawX))
+          const mult = 0.78 + seeded(col, row, salt + 3) * 1.05
+          addSite(row, {
+            id: id + suffix,
+            x,
+            z,
+            w,
+            d,
+            h: roofHeight(Math.min(w, d) * [3.2, 4.6, 4.1, 2.85][twinStyle] * mult),
+            style: twinStyle,
+            campaign:
+              seeded(col, row, salt + 4) < 0.35 ? 0 : -(1 + Math.floor(seeded(col, row, salt + 5) * 5)),
+          })
+        }
+      } else {
+        const w = 18 + seeded(col, row, 3) * 15
+        const d = 21 + seeded(col, row, 4) * 13
+        const maxX = Math.max(0, (cellW - w) / 2 - gutter)
+        const maxZ = Math.max(0, (cellD - d) / 2 - gutter)
+        const x = middleX + (seeded(col, row, 5) * 2 - 1) * maxX
+        const z = middleZ + (seeded(col, row, 6) * 2 - 1) * maxZ
+        const mult = 0.74 + seeded(col, row, 7) * 0.9
+        addSite(row, {
+          id,
+          x,
+          z,
+          w,
+          d,
+          h: roofHeight(Math.min(w, d) * factor * mult),
+          style,
+          campaign: seeded(col, row, 8) < 0.3 ? 0 : -(1 + Math.floor(seeded(col, row, 9) * 5)),
+        })
+      }
+    }
   }
 }
 export const landmarks = sites.filter((s) => s.kit)
+// Every enterable landmark gets a street-level guide lane from a trunk route to the block
+// corner beside its hangar, matched by a rooftop beacon in its district colour.
+const approachSpecs: Record<
+  string,
+  { corner: [number, number]; anchor: [number, number]; altitude: [number, number] }
+> = {
+  '3:7': { corner: [streets[3], avenues[7]], anchor: [streets[3], avenues[8]], altitude: [19, 22] },
+  '4:6': { corner: [streets[5], avenues[7]], anchor: [streets[5], avenues[8]], altitude: [17.8, 21] },
+  '1:9': { corner: [streets[2], avenues[9]], anchor: [streets[2], avenues[8]], altitude: [19, 21] },
+  '6:9': { corner: [streets[6], avenues[9]], anchor: [streets[6], avenues[8]], altitude: [17.3, 21] },
+  '2:3': { corner: [streets[3], avenues[4]], anchor: [streets[5], avenues[4]], altitude: [35.9, 29] },
+  '5:2': { corner: [streets[6], avenues[3]], anchor: [streets[5], avenues[3]], altitude: [34.5, 29] },
+}
+export const dockApproaches = landmarks.map((site) => {
+  const spec = approachSpecs[site.id]
+  const [startX, startZ] = spec.anchor
+  const [endX, endZ] = spec.corner
+  const [startY, endY] = spec.altitude
+  return {
+    site,
+    color: parseInt(districts[site.district].color.slice(1), 16),
+    corner: spec.corner,
+    points: [
+      [startX, startY, startZ],
+      [(startX + endX) / 2, (startY + endY) / 2, (startZ + endZ) / 2],
+      [endX, endY, endZ],
+    ] as [number, number, number][],
+  }
+})
 export const spawn = { x: -1.8, y: 43, z: 102 }
 export const bridges = [
   { x: 0, z: 10, y: 26, w: 60, d: 4 },
